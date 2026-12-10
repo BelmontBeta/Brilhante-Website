@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Formulário de contato: monta a mensagem com TODOS os campos e abre o WhatsApp.
+  // Formulário de contato: envia todos os campos por e-mail (serviço FormSubmit) sem sair da página.
   // Fallback sem JS: o próprio formulário envia por e-mail (mailto) — ver contato.html.
   const form = document.getElementById('form-contato');
   if (form) {
@@ -50,21 +50,45 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       campo.addEventListener('input', () => campo.setCustomValidity(''));
     });
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const d = new FormData(form);
       const v = k => String(d.get(k) || '').trim();
-      const linhas = ['Olá! Vim pelo site da Brilhante Service.', 'Nome: ' + v('nome')];
-      if (v('empresa')) linhas.push('Empresa: ' + v('empresa'));
-      linhas.push('Telefone/WhatsApp: ' + v('telefone'));
-      if (v('servico')) linhas.push('Serviço de interesse: ' + v('servico'));
-      linhas.push('Mensagem: ' + v('mensagem'));
-      const url = 'https://wa.me/5511995166130?text=' + encodeURIComponent(linhas.join('\n'));
-      const w = window.open(url, '_blank', 'noopener');
-      // Não dá para saber se o WhatsApp abriu: mostra sempre o telefone como alternativa
       const fb = document.getElementById('fallback');
-      if (fb) fb.hidden = false;
-      if (!w) window.location.href = url;
+      const btn = form.querySelector('button[type="submit"]');
+      const textoBotao = btn.textContent;
+      const mostrar = (html, erro) => { fb.innerHTML = html; fb.hidden = false; fb.classList.toggle('erro', !!erro); };
+      // Robô preencheu o campo escondido: finge sucesso e não envia
+      if (v('_honey')) { mostrar('Recebemos sua mensagem.', false); return; }
+      btn.disabled = true; btn.textContent = 'Enviando...';
+      const ctl = new AbortController();
+      const limite = setTimeout(() => ctl.abort(), 30000);
+      try {
+        const resp = await fetch('https://formsubmit.co/ajax/caiobelmonthold@gmail.com', {
+          method: 'POST',
+          signal: ctl.signal,
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'Contato pelo site' + (v('servico') ? ' - ' + v('servico') : ''),
+            _captcha: 'false',
+            _template: 'table',
+            Nome: v('nome'),
+            Empresa: v('empresa'),
+            Telefone: v('telefone'),
+            'Serviço de interesse': v('servico'),
+            Mensagem: v('mensagem')
+          })
+        });
+        const dados = await resp.json().catch(() => ({}));
+        if (!resp.ok || dados.success === 'false' || dados.success === false) throw new Error('falhou');
+        form.reset();
+        mostrar('<strong>Recebemos sua mensagem!</strong> Vamos responder em breve. Se for urgente, ligue para <a href="tel:+551124649806"><strong>(11) 2464-9806</strong></a>.', false);
+      } catch (err) {
+        mostrar('Não conseguimos enviar agora. Ligue para <a href="tel:+551124649806"><strong>(11) 2464-9806</strong></a> ou escreva para <a href="mailto:comercial@brilhanteservice.com.br"><strong>comercial@brilhanteservice.com.br</strong></a>.', true);
+      } finally {
+        clearTimeout(limite);
+        btn.disabled = false; btn.textContent = textoBotao;
+      }
     });
   }
 });

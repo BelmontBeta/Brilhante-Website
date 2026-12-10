@@ -23,7 +23,7 @@
   <meta property="og:image" content="https://exemplo.com.br/img/obras/data-center-americana.jpg">
   <meta name="theme-color" content="#0b1220">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Brilhante Service", "foundingDate": "1987", "telephone": "+55 11 2464-9806", "email": "brilhante@brilhanteservice.com.br", "logo": "https://exemplo.com.br/img/favicon.png", "image": "https://exemplo.com.br/img/obras/data-center-americana.jpg", "areaServed": "BR", "address": {"@type": "PostalAddress", "streetAddress": "R. Jacomo Jacobucci, 148", "addressLocality": "Guarulhos", "addressRegion": "SP", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/brilhanteservice/"]}</script>
-  <link rel="stylesheet" href="css/style.css?v=20261210"><script src="js/main.js"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261211"><script src="js/main.js?v=20261214"></script>
 </head>
 
 <body>
@@ -147,7 +147,7 @@
               autocomplete="name" required></div>
           <div class="field"><label for="empresa">Empresa <small>(opcional)</small></label><input id="empresa"
               name="empresa" type="text" autocomplete="organization"></div>
-          <div class="field"><label for="telefone">Telefone/WhatsApp</label><input id="telefone"
+          <div class="field"><label for="telefone">Telefone</label><input id="telefone"
               name="telefone" type="tel" inputmode="tel" autocomplete="tel" required></div>
           <div class="field"><label for="servico">Serviço de interesse</label><select id="servico"
               name="servico">
@@ -164,11 +164,10 @@
               name="mensagem" rows="5" required></textarea></div>
           <p class="lgpd">Usamos seus dados só para responder a este contato. Não os compartilhamos com
             terceiros.</p>
-          <p class="note"><strong>Ao clicar, o WhatsApp abre com sua mensagem pronta. É só tocar em enviar
-              lá.</strong></p>
-          <button class="btn btn-wa" type="submit">Enviar pelo WhatsApp</button>
-          <p class="fb" id="fallback" role="status" aria-live="polite" hidden>Se o WhatsApp não abriu, ligue
-            agora para <a href="tel:+551124649806"><strong>(11) 2464-9806</strong></a>.</p>
+          <p class="note"><strong>Sua mensagem chega direto para nossa equipe. Respondemos o mais rápido possível.</strong></p>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <button class="btn btn-primary" type="submit">Enviar mensagem</button>
+          <p class="fb" id="fallback" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </section>

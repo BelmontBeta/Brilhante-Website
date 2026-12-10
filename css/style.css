@@ -306,3 +306,5 @@ a:has(.ico-wa){display:inline-flex;align-items:center;justify-content:center;gap
 .nav-menu ul{justify-self:center}
 .nav-actions{justify-self:end}
 }
+.fb{border-left-color:var(--wa);font-size:1.0625rem}
+.fb.erro{border-left-color:#b42318}
