@@ -62,7 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (v('_honey')) { mostrar('Recebemos sua mensagem.', false); return; }
       btn.disabled = true; btn.textContent = 'Enviando...';
       const ctl = new AbortController();
-      const limite = setTimeout(() => ctl.abort(), 30000);
+      const limite = setTimeout(() => ctl.abort(), 120000);
+      const aviso = setTimeout(() => mostrar('Enviando... isso pode levar até 1 minuto. Não feche esta página.', false), 5000);
       try {
         const resp = await fetch('https://formsubmit.co/ajax/caiobelmonthold@gmail.com', {
           method: 'POST',
@@ -82,11 +83,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const dados = await resp.json().catch(() => ({}));
         if (!resp.ok || dados.success === 'false' || dados.success === false) throw new Error('falhou');
         form.reset();
+        clearTimeout(aviso);
         mostrar('<strong>Recebemos sua mensagem!</strong> Vamos responder em breve. Se for urgente, ligue para <a href="tel:+551124649806"><strong>(11) 2464-9806</strong></a>.', false);
       } catch (err) {
+        clearTimeout(aviso);
         mostrar('Não conseguimos enviar agora. Ligue para <a href="tel:+551124649806"><strong>(11) 2464-9806</strong></a> ou escreva para <a href="mailto:comercial@brilhanteservice.com.br"><strong>comercial@brilhanteservice.com.br</strong></a>.', true);
       } finally {
         clearTimeout(limite);
+        clearTimeout(aviso);
         btn.disabled = false; btn.textContent = textoBotao;
       }
     });
