@@ -3,7 +3,7 @@
  --navy:#0b1220;--navy2:#111b30;--panel:#16213a;--yellow:#ffc21a;
  --bg:#f6f7f9;--white:#fff;--ink:#0b1220;--ink2:#4a5568;--ink-navy:#b8c2d6;--line:#dfe3ea;--wa:#0f7a40;
  --r:6px;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;
- --wrap:1160px;--gut:20px;--head:112px;--bar:56px;
+ --wrap:1160px;--gut:20px;--head:112px;--bar:64px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px)}
@@ -235,7 +235,9 @@ footer{background:var(--navy);color:var(--ink-navy);padding:var(--s6) 0 var(--s3
  form.contact-form{padding:var(--s3)}
  .wpp{display:none}
  .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;height:calc(var(--bar) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--navy);border-top:1px solid rgba(255,255,255,.15)}
- .mobile-bar a{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;line-height:1.15;text-align:center;padding:0 6px;color:#fff}
+ .mobile-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:.9375rem;line-height:1;text-align:center;padding:0 6px;color:#fff;white-space:nowrap}
+ .mobile-bar a+a{border-left:1px solid rgba(255,255,255,.18)}
+ .mobile-bar .ico-mb,.mobile-bar .ico-wa{width:22px;height:22px}
  .mobile-bar .mb-wa{background:var(--wa)}
  .mobile-bar .mb-orc{background:var(--yellow);color:var(--ink)}
 }
@@ -296,3 +298,11 @@ a:has(.ico-wa){display:inline-flex;align-items:center;justify-content:center;gap
 .ico-wa{flex:0 0 auto}
 .nav-menu ul a,.nav-actions .btn{white-space:nowrap}
 @media(min-width:1024px) and (max-width:1199px){.nav{gap:var(--s2)}.nav-menu,.nav-menu ul{gap:var(--s2)}.nav .brand img{height:80px}.nav-actions .btn{padding-left:14px;padding-right:14px}}
+@media(max-width:767px){.mobile-bar a,.mobile-bar a:has(.ico-wa){display:flex;flex-direction:column;gap:4px}}
+@media(max-width:767px){a.wpp,a.wpp:has(.ico-wa){display:none}}
+@media(min-width:1024px){
+.nav{display:grid;grid-template-columns:1fr auto 1fr}
+.nav-menu{display:contents}
+.nav-menu ul{justify-self:center}
+.nav-actions{justify-self:end}
+}
